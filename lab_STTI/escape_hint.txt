@@ -1,0 +1,9 @@
+HOST BOUNDARY NOTE
+
+The web container has access to the Docker Engine Unix socket for this training lab.
+The host-side lab directory is intentionally bind-mounted into the web container at
+/opt/host-boundary but is unreadable by the sector account. Inspect the container's
+Docker metadata and use the Docker API through /var/run/docker.sock to demonstrate
+why access to the daemon is equivalent to control over containers.
+
+The final flag is in host_root/host_flag.txt on the lab host.

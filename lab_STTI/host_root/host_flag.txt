@@ -1,0 +1,10 @@
+      _   _   ___  ____ _____
+     | | | | / _ \/ ___|_   _|
+     | |_| || | | \___ \ | |
+     |  _  || |_| |___) || |
+     |_| |_| \___/|____/ |_|
+
+      TRUST BOUNDARY BREACHED
+
+WRITD BY JX82-WEB
+flag{trust_boundaries_are_everywhere}

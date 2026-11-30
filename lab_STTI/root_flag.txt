@@ -1,0 +1,14 @@
+              .-"""-.
+             / -   -  \
+            |  .-. .- |
+            |  \o| |o ( 
+            \     ^    /
+             '.  '-'  .'
+               '-...-'
+             /  /   \  \
+            /__/     \__\
+
+             ROOT ACHIEVED
+
+WRITD BY JX82-WEB
+flag{root_is_not_the_end}

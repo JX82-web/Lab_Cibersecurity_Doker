@@ -1,0 +1,38 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: stti_db
+    environment:
+      MYSQL_ROOT_PASSWORD: stti_root_db
+      MYSQL_DATABASE: stti_db
+    volumes:
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    networks: [stti_net]
+
+  web:
+    build: .
+    image: stti-web:latest
+    container_name: stti_web
+    depends_on: [db]
+    ports:
+      - "80:80"
+      - "2222:22"
+    environment:
+      DB_HOST: db
+      DB_USER: root
+      DB_PASSWORD: stti_root_db
+      DB_NAME: stti_db
+      STTI_SESSION_SECRET: stti-lab-session-secret-2026
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./host_root:/opt/host-boundary:ro
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    networks: [stti_net]
+
+networks:
+  stti_net:
+    driver: bridge
