@@ -50,7 +50,7 @@ docker compose ps
 docker logs stti_web --tail 50
 ```
 
-Open `http://localhost`. The web interface is published on port 80 (`80:5000` in `docker-compose.yml`). After registering, sign in from the login page; registration does not start a session.
+Open `http://localhost`. The web interface is published on port 80 (`80:80` in `docker-compose.yml`). After registering, sign in from the login page; registration does not start a session.
 
 ## Stop/reset
 
