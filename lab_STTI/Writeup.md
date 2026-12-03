@@ -53,3 +53,8 @@ dashboard           ␛[36m (Status: 302)␛[0m [Size: 199]␛[34m [--> /login]�
 - [x] Fatta una ricerca abbiamo trovato un payload corretto che ci permetteva di eseguire un comando.
 - [x] la scalata dei privilegi e avvenuta tramite una misconfiogurazione.
 
+[Writeup for this lab](https://www.youtube.com/@jx82)
+
+
+
+
