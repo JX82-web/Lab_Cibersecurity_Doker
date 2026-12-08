@@ -22,12 +22,6 @@ SSH:
 ssh rocky@127.0.0.1
 ```
 
-Password:
-
-```text
-minicooper
-```
-
 ## Internal services
 
 They share the same network namespace but are bound to loopback:
@@ -41,9 +35,9 @@ The initial external surface is intended to expose HTTP/SSH only.
 
 ## Default accounts
 
-- `operator` / `warehouse2026`
-- `admin` / `admin123`
-- `rocky` / `minicooper`
+- `operator` / `?`
+- `admin` / `?`
+- `rocky` / `?`
 
 These credentials are intentionally part of the training scenario and should only be used in the isolated lab.
 
