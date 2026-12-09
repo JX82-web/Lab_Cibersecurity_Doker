@@ -1,0 +1,63 @@
+services:
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: tj_web
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "2222:22"
+    command: ["apachectl", "-D", "FOREGROUND"]
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: tj_api
+    restart: unless-stopped
+    depends_on:
+      - web
+      - db
+    network_mode: "service:web"
+    command: ["php", "-S", "127.0.0.1:8080", "-t", "/opt/api"]
+
+  db:
+    image: mysql:8.0
+    container_name: tj_mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: typejuggling
+      MYSQL_USER: tj_app
+      MYSQL_PASSWORD: change_me_dev
+      MYSQL_ROOT_PASSWORD: root_change_me
+    volumes:
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u root -proot_change_me --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    network_mode: "service:web"
+
+  pivot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: tj_pivot
+    restart: unless-stopped
+    depends_on:
+      - web
+    network_mode: "service:web"
+    command: ["/bin/bash", "-lc", "mkdir -p /run/sshd && /usr/sbin/sshd -D -e"]
+
+  internal:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: tj_internal
+    restart: unless-stopped
+    depends_on:
+      - web
+    network_mode: "service:web"
+    command: ["/bin/bash", "-lc", "cd /var/www/internal && python3 -m http.server 8081 --bind 127.0.0.1 >/var/log/internal-http.log 2>&1 & exec runuser -u operator -- socat TCP-LISTEN:9001,bind=127.0.0.1,reuseaddr,fork EXEC:/opt/maintenance/maintenance-console,stderr"]
