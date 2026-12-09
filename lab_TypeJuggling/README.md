@@ -52,5 +52,5 @@ docker compose up --build -d
 ```
 <details><summary>💥 Click to exxpand</summary>
   
-![WriteUp lab_TypeJuggling on my channel](https://www.youtube.com/watch?v=piZ7BvuC664&list=PLJH1ECh-3zqQ&index=8)
+![WriteUp lab_TypeJuggling on my channel](https://www.youtube.com/@jx82)
 <details>
