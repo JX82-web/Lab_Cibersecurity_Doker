@@ -47,11 +47,10 @@ The lab does not publish the internal services directly on the host.
 To remove the containers and recreate the database state:
 
 ```bash
+
 docker compose down -v
 docker compose up --build -d
 ```
 <details><summary>💥 Click to exxpand</summary>
   
-![WriteUp lab_TypeJuggling on my channel](https://www.youtube.com/@jx82/videos)
-
-</details>
+<https://www.youtube.com/@jx82/videos>
