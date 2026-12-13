@@ -1,0 +1,11 @@
+services:
+  target:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sshhole_target
+    ports:
+      - "22:22"
+      - "80:80"
+      - "445:445"
+    restart: unless-stopped
